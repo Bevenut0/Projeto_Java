@@ -2,37 +2,45 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o numero: ");
+        int numero = sc.nextInt();
+        System.out.print("Multiplicar até quanto: ");
+        int tabuada = sc.nextInt();
 
-        System.out.print("Digite seu nome: ");
-        String nome = scanner.nextLine();
+        int i = 1;
 
-        System.out.print("Digite um número positivo: ");
-        int n = scanner.nextInt();
-
-        System.out.println("Crescente:");
-        for (int i = 0; i <= n; i++) {
-            System.out.print(i + " ");
+        while(i <= tabuada) {
+            System.out.println(numero * i);
+            i++;
         }
-        System.out.println();
 
-        System.out.println("Decrescente:");
-        for (int i = n; i >= 0; i--) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
+        System.out.println("Tabuada Finalizada!");
 
-        if (nome.length() > 6) {
-            System.out.println("Nome repetido " + n + " vezes:");
-            for (int i = 0; i < n; i++) {
-                System.out.println(nome);
+
+
+
+        //PRÓXIMO PROGRAMA *****
+
+        boolean verificacao = true;
+
+        do{
+            System.out.println("Voce quer continuar? [S/n] : ");
+            String resposta = sc.next();
+
+            if (resposta.equals("S") || resposta.equals("s")) {
+                System.out.println("Digite uma frase: ");
+                sc.nextLine();
+                String frase = sc.nextLine();
+                System.out.println("Sua frase é : " + frase);
+                resposta = "";
+            } else {
+                System.out.println("Muito obrigado por utilizar o nosso programa, espero que tenha gostado");
+                verificacao = false;
             }
-        } else {
-            System.out.println("Nome (1 vez):");
-            System.out.println(nome);
-        }
 
-        scanner.close();
+        }while (verificacao);
+
     }
 }
